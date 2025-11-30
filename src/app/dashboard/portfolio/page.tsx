@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { PieChart, TrendingUp, ArrowUpRight, ArrowDownRight, DollarSign, Activity, Layers } from "lucide-react";
 import { Asset, Investment } from "@/lib/db";
+import AutoCompoundToggle from "@/components/AutoCompoundToggle";
+import PortfolioChart from "@/components/PortfolioChart";
 
 export default function PortfolioPage() {
     const [investments, setInvestments] = useState<Investment[]>([]);
@@ -58,6 +60,29 @@ export default function PortfolioPage() {
                     </p>
                 </div>
             </div>
+
+            {/* Auto-Compounding Section */}
+            <AutoCompoundToggle
+                initialValue={false}
+                onToggle={(enabled) => {
+                    console.log('Auto-compound toggled:', enabled);
+                    // TODO: Save to backend/user settings
+                }}
+            />
+
+            {/* Portfolio Chart */}
+            {investments.length > 0 && (
+                <PortfolioChart
+                    investments={investments.map(inv => {
+                        const asset = getAsset(inv.assetId);
+                        return {
+                            assetName: asset?.name || 'Unknown',
+                            amount: inv.amount,
+                            color: asset?.type === 'SAFE' ? 'var(--color-success)' : 'var(--color-danger)'
+                        };
+                    })}
+                />
+            )}
 
             {investments.length === 0 ? (
                 <div className="text-center py-20 border border-dashed border-[var(--border-color)] rounded-lg">

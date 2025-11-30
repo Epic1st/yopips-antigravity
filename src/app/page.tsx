@@ -8,6 +8,10 @@ import Proof from "@/components/home/Proof";
 import FAQ from "@/components/home/FAQ";
 import MyFXBookSection from "@/components/home/MyFXBookSection";
 import BookingModal from "@/components/BookingModal";
+import LiveStatsCounter from "@/components/home/LiveStatsCounter";
+import WithdrawalWall from "@/components/home/WithdrawalWall";
+import StrategyComparison from "@/components/home/StrategyComparison";
+import ROICalculatorPro from "@/components/home/ROICalculatorPro";
 
 
 
@@ -557,6 +561,18 @@ export default function Home() {
 
       {/* MyFXBook Verified Performance */}
       <MyFXBookSection />
+
+      {/* Live Stats Counter */}
+      <LiveStatsCounter />
+
+      {/* On-Chain Withdrawal Wall */}
+      <WithdrawalWall />
+
+      {/* Strategy Comparison */}
+      <StrategyComparison />
+
+      {/* ROI Calculator Pro */}
+      <ROICalculatorPro />
 
       {/* Full Screen Wizard Overlay (Retained) */}
       <Wizard isOpen={isWizardOpen} onClose={closeWizard} />
