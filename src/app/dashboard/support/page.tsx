@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { MessageSquare, Plus, Clock, CheckCircle, Send } from "lucide-react";
+import { MessageSquare, Plus, Clock, Send } from "lucide-react";
 
 type Ticket = {
     id: string;
@@ -22,9 +22,12 @@ export default function SupportPage() {
     // In a real app, we'd fetch from /api/tickets
     useEffect(() => {
         // Mock initial data or fetch if endpoint exists
-        setTickets([
-            { id: "tkt_1", subject: "Welcome to Premium Support", message: "Our team is here 24/5 to assist you.", status: "RESOLVED", createdAt: new Date().toISOString() }
-        ]);
+        const timer = setTimeout(() => {
+            setTickets([
+                { id: "tkt_1", subject: "Welcome to Premium Support", message: "Our team is here 24/5 to assist you.", status: "RESOLVED", createdAt: new Date().toISOString() }
+            ]);
+        }, 100);
+        return () => clearTimeout(timer);
     }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -75,8 +78,8 @@ export default function SupportPage() {
                                     <span className="text-sm font-bold text-white uppercase tracking-wider">{ticket.subject}</span>
                                 </div>
                                 <div className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider border ${ticket.status === "OPEN" ? "border-blue-500 text-blue-500" :
-                                        ticket.status === "IN_PROGRESS" ? "border-yellow-500 text-yellow-500" :
-                                            "border-[var(--color-success)] text-[var(--color-success)]"
+                                    ticket.status === "IN_PROGRESS" ? "border-yellow-500 text-yellow-500" :
+                                        "border-[var(--color-success)] text-[var(--color-success)]"
                                     }`}>
                                     {ticket.status}
                                 </div>

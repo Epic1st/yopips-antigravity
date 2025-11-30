@@ -16,7 +16,8 @@ export async function POST(request: Request) {
 
         const investment = db.invest(MOCK_USER_ID, assetId, Number(amount));
         return NextResponse.json(investment);
-    } catch (error: any) {
-        return NextResponse.json({ error: error.message }, { status: 400 });
+    } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : "Unknown error";
+        return NextResponse.json({ error: errorMessage }, { status: 400 });
     }
 }

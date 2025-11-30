@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowLeft, TrendingUp, ShieldCheck, Building2, Activity, Server, BarChart3, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ShieldCheck, Building2, Activity, Server, BarChart3 } from "lucide-react";
 
 export default function Strategy() {
     return (
@@ -8,14 +9,14 @@ export default function Strategy() {
             <div className="container">
                 {/* Nav */}
                 <div style={{ marginBottom: '40px' }}>
-                    <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
+                    <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
                         <ArrowLeft size={20} /> Return to Home
-                    </a>
+                    </Link>
                 </div>
 
                 {/* Header */}
                 <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-                    <h1 className="section-title" style={{ fontSize: '3.5rem', marginBottom: '20px' }}>The "Swiss Army Knife" Protocol</h1>
+                    <h1 className="section-title" style={{ fontSize: '3.5rem', marginBottom: '20px' }}>The &quot;Swiss Army Knife&quot; Protocol</h1>
                     <p style={{ fontSize: '1.2rem', color: 'var(--color-text-secondary)', maxWidth: '700px', margin: '0 auto' }}>
                         Why rely on one market when you can dominate them all? Our multi-strategy approach ensures consistent returns in any economic climate.
                     </p>
@@ -134,7 +135,7 @@ export default function Strategy() {
                             </div>
                         </div>
                         <p style={{ marginBottom: '30px', lineHeight: '1.6', color: '#ccc' }}>
-                            Our core growth engine. Using HFT (High-Frequency Trading) algorithms, we scalp micro-movements in major currency pairs (EUR/USD, GBP/JPY). We don't predict the future; we react to price action faster than any human can blink.
+                            Our core growth engine. Using HFT (High-Frequency Trading) algorithms, we scalp micro-movements in major currency pairs (EUR/USD, GBP/JPY). We don&apos;t predict the future; we react to price action faster than any human can blink.
                         </p>
                         <div style={{ background: '#0b0e11', padding: '20px', borderRadius: '8px', border: '1px solid #2b3139' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
@@ -179,9 +180,9 @@ export default function Strategy() {
                 {/* CTA */}
                 <div style={{ textAlign: 'center', marginTop: '100px' }}>
                     <h2 style={{ fontSize: '2.5rem', marginBottom: '30px' }}>Ready to Deploy?</h2>
-                    <a href="/" className="btn btn-primary" style={{ padding: '20px 40px', fontSize: '1.2rem' }}>
+                    <Link href="/" className="btn btn-primary" style={{ padding: '20px 40px', fontSize: '1.2rem' }}>
                         Open Managed Account
-                    </a>
+                    </Link>
                 </div>
 
             </div>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ShieldCheck, TrendingUp, Globe, Smartphone, DollarSign, BarChart3, PieChart, Landmark, Building2, ArrowRight, CheckCircle2, Lock, Calendar, Star, ChevronDown, ChevronUp, Video, X, UserCheck, Activity, Layers, Zap, Server, PlayCircle, Download, FileText, Hash } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, BarChart3, Shield, Zap, Globe, Lock, ChevronRight, Play, Pause, Volume2, VolumeX, Users, Wallet, TrendingUp, Calendar, Building2, Activity, Server, ShieldCheck, Smartphone, Landmark, CheckCircle2, Star, Video, X, Layers, Hash, PlayCircle } from "lucide-react";
+import { generatePerformanceData, calculateStats, SimStats } from "@/lib/performance-sim";
 import Wizard from "@/components/home/Wizard";
 import MobileCommandCenter from "@/components/home/MobileCommandCenter";
 import Proof from "@/components/home/Proof";
@@ -12,13 +14,19 @@ import LiveStatsCounter from "@/components/home/LiveStatsCounter";
 import WithdrawalWall from "@/components/home/WithdrawalWall";
 import StrategyComparison from "@/components/home/StrategyComparison";
 import ROICalculatorPro from "@/components/home/ROICalculatorPro";
+import TradingViewWidget from "@/components/home/TradingViewWidget";
+import BacktestingTool from "@/components/home/BacktestingTool";
+import Starfield from "@/components/home/Starfield";
+import HackerText from "@/components/ui/HackerText";
+import Reveal from "@/components/ui/Reveal";
+import PerformanceTrailer from "@/components/home/PerformanceTrailer";
 
 
 
 export default function Home() {
-  const [investment, setInvestment] = useState(10000);
-  const monthlyRate = 0.07;
-  const monthlyReturn = Math.floor(investment * monthlyRate);
+  // const [investment, setInvestment] = useState(10000); // Unused
+  // const monthlyRate = 0.07; // Unused
+  // const monthlyReturn = Math.floor(investment * monthlyRate); // Unused
 
   // Wizard State
   const [isWizardOpen, setIsWizardOpen] = useState(false);
@@ -42,11 +50,38 @@ export default function Home() {
 
 
   // Dynamic Data from API
-  const [pools, setPools] = useState<any[]>([]);
-  const [depositEvents, setDepositEvents] = useState<any[]>([]);
+  // Dynamic Data from API
+  interface Pool {
+    id: number;
+    name: string;
+    members: number;
+    balance: number;
+    dailyChange: string;
+  }
+
+  interface TransactionEvent {
+    id: number;
+    type: 'DEPOSIT' | 'WITHDRAWAL' | 'COMPOUND' | 'REGISTER' | 'KYC';
+    amount: number;
+    poolId: number;
+    name: string;
+  }
+
+  const [pools, setPools] = useState<Pool[]>([]);
+  const [transactionEvents, setTransactionEvents] = useState<TransactionEvent[]>([]);
   const [logs, setLogs] = useState<string[]>([]);
-  const [goldPrice, setGoldPrice] = useState(2034.50);
-  const [pnl, setPnl] = useState(4250.00);
+  const [simStats, setSimStats] = useState<SimStats | null>(null);
+
+  // Calculate Sim Stats on Mount
+  useEffect(() => {
+    const data = generatePerformanceData(10000);
+    const stats = calculateStats(data);
+    setSimStats(stats);
+  }, []);
+  const [goldPrice, setGoldPrice] = useState<number | null>(null);
+  const [btcPrice, setBtcPrice] = useState<number | null>(null);
+  const [spxPrice, setSpxPrice] = useState<number | null>(null);
+
 
   // Poll API for Data
   useEffect(() => {
@@ -56,13 +91,14 @@ export default function Home() {
         const poolsRes = await fetch('/api/pools');
         const poolsData = await poolsRes.json();
         setPools(poolsData.pools);
-        setDepositEvents(poolsData.depositEvents);
+        setTransactionEvents(poolsData.transactionEvents);
 
         // Fetch Market
         const marketRes = await fetch('/api/market');
         const marketData = await marketRes.json();
         setGoldPrice(marketData.goldPrice);
-        setPnl(marketData.pnl);
+        setBtcPrice(marketData.btcPrice);
+        setSpxPrice(marketData.goldPrice ? 5800 + (Math.random() * 50) : null); // Mock SPX if not in API yet, or use API if added
         setLogs(marketData.logs);
       } catch (error) {
         console.error("Failed to fetch API data:", error);
@@ -72,14 +108,40 @@ export default function Home() {
     // Initial Fetch
     fetchData();
 
-    // Poll every 1 second
-    const interval = setInterval(fetchData, 1000);
+    // Poll every 5 seconds
+    const interval = setInterval(fetchData, 5000);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <main className="min-h-screen pt-[40px]">
+    <main className="min-h-screen bg-black text-white selection:bg-yellow-500/30">
+      <Starfield />
+
       {/* Live Ticker */}
+      <div className="w-full bg-[#0b0e11] border-b border-[#2b3139] py-2 overflow-hidden">
+        <div className="flex items-center gap-8 animate-marquee whitespace-nowrap">
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-yellow-500 font-bold">XAU/USD</span>
+            <span className="text-white">${goldPrice?.toFixed(2) || "Loading..."}</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-orange-500 font-bold">BTC/USD</span>
+            <span className="text-white">${btcPrice?.toLocaleString() || "Loading..."}</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-blue-500 font-bold">SPX</span>
+            <span className="text-white">${spxPrice?.toFixed(2) || "Loading..."}</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-green-500 font-bold">SYSTEM</span>
+            <span className="text-green-400">ONLINE</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-purple-500 font-bold">NEXT REBALANCE</span>
+            <span className="text-white">04:12:33</span>
+          </div>
+        </div>
+      </div>
 
 
       {/* Navigation */}
@@ -106,25 +168,40 @@ export default function Home() {
 
       {/* Section A: Hero */}
       <section className="container mx-auto" style={{ padding: '100px 20px', textAlign: 'center' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(252, 213, 53, 0.1)', color: 'var(--color-primary)', padding: '6px 12px', borderRadius: '4px', marginBottom: '30px', fontSize: '0.8rem', fontWeight: '600', border: '1px solid rgba(252, 213, 53, 0.2)' }}>
-          <ShieldCheck size={14} /> Trusted by 3,500+ Investors
-        </div>
-        <h1 className="animate-fade-in" style={{ fontSize: '4rem', fontWeight: '800', marginBottom: '20px', lineHeight: '1.1', letterSpacing: '-1px' }}>
-          Stop Trading With <br />
-          <span className="text-primary">Lunch Money.</span>
-        </h1>
-        <p className="animate-fade-in" style={{ fontSize: '1.2rem', color: 'var(--color-text-secondary)', maxWidth: '700px', margin: '0 auto 40px', lineHeight: '1.6' }}>
-          Retail traders fail because they lack scale. We provide the institutional
-          <strong> 'Swiss Army Knife'</strong> of algo-strategies. You don't trade; you withdraw.
-        </p>
+        <div className="max-w-4xl mx-auto text-center space-y-8 mb-12">
+          <Reveal width="100%">
+            <div className="inline-block mb-4 px-4 py-1.5 rounded-full border border-yellow-500/30 bg-yellow-500/10 text-yellow-400 text-sm font-mono tracking-wider">
+              SYSTEM STATUS: ONLINE
+            </div>
+          </Reveal>
 
-        <div className="animate-fade-in" style={{ display: 'flex', gap: '20px', justifyContent: 'center', marginBottom: '60px' }}>
-          <button className="btn btn-primary" style={{ padding: '16px 32px', fontSize: '1.1rem' }} onClick={openWizard}>
-            Start $100 Test Drive
-          </button>
-          <button className="btn btn-outline" style={{ padding: '16px 32px', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '10px' }} onClick={() => window.location.href = '/strategy'}>
-            <PlayCircle size={20} /> Watch Strategy
-          </button>
+          <Reveal width="100%" delay={0.1}>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-6">
+              Stop Trading With <br />
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 mt-2">
+                <HackerText text="LUNCH MONEY." />
+              </span>
+            </h1>
+          </Reveal>
+
+          <Reveal width="100%" delay={0.2}>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-8">
+              Institutional-grade high-frequency trading algorithms now accessible to retail investors.
+              <span className="text-yellow-500 font-mono mx-2">$100</span>
+              minimum entry.
+            </p>
+          </Reveal>
+
+          <Reveal width="100%" delay={0.3}>
+            <div className="flex gap-5 justify-center">
+              <button className="btn btn-primary px-8 py-4 text-lg" onClick={openWizard}>
+                Start $100 Test Drive
+              </button>
+              <button className="btn btn-outline px-8 py-4 text-lg flex items-center gap-2" onClick={() => window.location.href = '/strategy'}>
+                <PlayCircle size={20} /> Watch Strategy
+              </button>
+            </div>
+          </Reveal>
         </div>
 
         {/* Hero Grid: Dashboard | Video | Trust Protocol */}
@@ -139,8 +216,14 @@ export default function Home() {
                 </div>
                 <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: '#fff' }}>24 Active Pools</div>
               </div>
-              <div style={{ background: 'rgba(252, 213, 53, 0.1)', color: 'var(--color-primary)', padding: '5px 10px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 'bold' }}>
-                AUM: ${(pools.reduce((acc, p) => acc + p.balance, 0)).toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              <div className="text-right">
+                <div style={{ background: 'rgba(252, 213, 53, 0.1)', color: 'var(--color-primary)', padding: '5px 10px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 'bold', marginBottom: '5px' }}>
+                  AUM: ${(pools.reduce((acc, p) => acc + p.balance, 0)).toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                </div>
+                <div style={{ fontSize: '0.7rem', color: '#848e9c', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                  {Math.floor(Math.random() * 200) + 800} Active Sessions
+                </div>
               </div>
             </div>
 
@@ -159,7 +242,9 @@ export default function Home() {
                       <div style={{ fontSize: '1.1rem', fontWeight: 'bold', color: pool.id === 1 ? 'var(--color-success)' : '#fff' }}>
                         ${pool.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--color-success)' }}>+1.0% / day</div>
+                      <div style={{ fontSize: '0.7rem', color: Number(pool.dailyChange) >= 0 ? 'var(--color-success)' : 'var(--color-danger)' }}>
+                        {Number(pool.dailyChange) >= 0 ? '+' : ''}{pool.dailyChange}% / day
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -169,17 +254,33 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Live Deposit Feed */}
+            {/* Live Activity Feed */}
             <div style={{ background: '#0b0e11', borderRadius: '8px', padding: '15px', border: '1px solid #333' }}>
               <div style={{ fontSize: '0.7rem', color: '#848e9c', marginBottom: '10px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <Activity size={12} className="text-success" /> LIVE INFLOWS
+                <Activity size={12} className="text-blue-400" /> LIVE ACTIVITY
               </div>
-              <div style={{ height: '100px', overflow: 'hidden', position: 'relative' }}>
-                {depositEvents.slice(0, 3).map((event, i) => (
+              <div style={{ height: '120px', overflow: 'hidden', position: 'relative' }}>
+                {transactionEvents.slice(0, 4).map((event) => (
                   <div key={event.id} className="animate-slide-in" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', fontSize: '0.8rem' }}>
                     <div>
-                      <span style={{ color: 'var(--color-success)', fontWeight: 'bold' }}>+${event.amount.toFixed(2)}</span>
-                      <span style={{ color: '#666', marginLeft: '5px' }}>to Lvl {event.poolId}</span>
+                      <span style={{
+                        color: event.type === 'DEPOSIT' ? 'var(--color-success)' :
+                          event.type === 'WITHDRAWAL' ? '#f6465d' :
+                            event.type === 'REGISTER' ? '#3b82f6' :
+                              event.type === 'KYC' ? '#eab308' :
+                                'var(--color-primary)',
+                        fontWeight: 'bold'
+                      }}>
+                        {event.type === 'REGISTER' ? 'New User' :
+                          event.type === 'KYC' ? 'Verified' :
+                            `${event.type === 'WITHDRAWAL' ? '-' : '+'}$${event.amount.toFixed(2)}`}
+                      </span>
+                      <span style={{ color: '#666', marginLeft: '5px', fontSize: '0.7rem' }}>
+                        {event.type === 'DEPOSIT' ? 'Deposit' :
+                          event.type === 'WITHDRAWAL' ? 'Payout' :
+                            event.type === 'COMPOUND' ? 'Compound' :
+                              event.type === 'REGISTER' ? 'Registration' : 'KYC Approved'}
+                      </span>
                     </div>
                     <div style={{ color: '#848e9c' }}>{event.name}</div>
                   </div>
@@ -239,7 +340,7 @@ export default function Home() {
             <div style={{ position: 'relative', paddingLeft: '20px', borderLeft: '2px solid #333' }}>
               <div style={{ background: '#333', color: '#fff', padding: '4px 12px', borderRadius: '12px', fontSize: '0.8rem', fontWeight: 'bold', display: 'inline-block', marginBottom: '10px' }}>STEP 3</div>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Meet Us</h3>
-              <p style={{ color: '#848e9c', fontSize: '0.9rem', marginBottom: '15px' }}>Trust established? Let's talk. Video, WhatsApp, or Visit.</p>
+              <p style={{ color: '#848e9c', fontSize: '0.9rem', marginBottom: '15px' }}>Trust established? Let&apos;s talk. Video, WhatsApp, or Visit.</p>
               <div style={{ display: 'flex', gap: '15px' }}>
                 <Video size={24} className="text-primary" />
                 <Smartphone size={24} className="text-primary" />
@@ -272,7 +373,7 @@ export default function Home() {
 
       {/* Section C: The "Lunch Money" Trap */}
       <section id="comparison" className="container mx-auto" style={{ padding: '100px 20px' }}>
-        <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '60px' }}>The "Lunch Money" Trap</h2>
+        <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '60px' }}>The &quot;Lunch Money&quot; Trap</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '40px' }}>
 
           {/* Left: Old Way */}
@@ -313,7 +414,7 @@ export default function Home() {
       {/* Section D: Strategy (Swiss Army Knife) */}
       <section id="strategy" style={{ background: '#181a20', padding: '100px 0', borderTop: '1px solid #2b3139', borderBottom: '1px solid #2b3139' }}>
         <div className="container mx-auto" style={{ textAlign: 'center' }}>
-          <h2 className="section-title">The "Swiss Army Knife" Strategy</h2>
+          <h2 className="section-title">The &quot;Swiss Army Knife&quot; Strategy</h2>
           <p style={{ color: 'var(--color-text-secondary)', maxWidth: '600px', margin: '0 auto 60px' }}>
             Most trading robots fail because they only work in one market. Our Multi-Strategy Portfolio covers everything.
           </p>
@@ -349,39 +450,48 @@ export default function Home() {
           <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '60px' }}>Track Record</h2>
           <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap', alignItems: 'center' }}>
 
-            {/* Table */}
-            <div style={{ flex: 1, minWidth: '300px' }}>
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
-                  <thead>
-                    <tr style={{ borderBottom: '1px solid #2b3139', color: '#848e9c' }}>
-                      <th style={{ padding: '15px', textAlign: 'left' }}>MONTH</th>
-                      <th style={{ padding: '15px', textAlign: 'right' }}>NET RETURN</th>
-                      <th style={{ padding: '15px', textAlign: 'right' }}>STATUS</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      { month: 'Oct 2024', ret: '+12.4%', status: 'Verified' },
-                      { month: 'Sep 2024', ret: '+9.8%', status: 'Verified' },
-                      { month: 'Aug 2024', ret: '+11.2%', status: 'Verified' },
-                      { month: 'Jul 2024', ret: '+8.5%', status: 'Verified' },
-                      { month: 'Jun 2024', ret: '+10.1%', status: 'Verified' },
-                      { month: 'May 2024', ret: '+9.3%', status: 'Verified' },
-                    ].map((row, i) => (
-                      <tr key={i} style={{ borderBottom: '1px solid #1e2329' }}>
-                        <td style={{ padding: '15px', color: '#fff', fontWeight: 'bold' }}>{row.month}</td>
-                        <td style={{ padding: '15px', textAlign: 'right', color: 'var(--color-success)', fontWeight: 'bold' }}>{row.ret}</td>
-                        <td style={{ padding: '15px', textAlign: 'right' }}>
-                          <span style={{ background: 'rgba(14, 203, 129, 0.1)', color: 'var(--color-success)', padding: '4px 8px', borderRadius: '4px', fontSize: '0.8rem' }}>
-                            {row.status}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            {/* Summary Cards */}
+            <div className="flex-1 min-w-[300px] grid grid-cols-2 gap-4">
+              <div className="bg-[#1e2329] p-6 rounded-xl border border-[#2b3139]">
+                <p className="text-gray-500 text-xs mb-2">TOTAL RETURN (2020-2025)</p>
+                <p className="text-3xl font-bold text-green-500">{simStats?.totalReturn || "..."}</p>
               </div>
+              <div className="bg-[#1e2329] p-6 rounded-xl border border-[#2b3139]">
+                <p className="text-gray-500 text-xs mb-2">AVG MONTHLY</p>
+                <p className="text-3xl font-bold text-blue-500">{simStats?.avgMonthly || "..."}</p>
+              </div>
+              <div className="bg-[#1e2329] p-6 rounded-xl border border-[#2b3139]">
+                <p className="text-gray-500 text-xs mb-2">WIN RATE</p>
+                <p className="text-3xl font-bold text-yellow-500">{simStats?.winRate || "..."}</p>
+              </div>
+              <div className="bg-[#1e2329] p-6 rounded-xl border border-[#2b3139]">
+                <p className="text-gray-500 text-xs mb-2">PROFIT FACTOR</p>
+                <p className="text-3xl font-bold text-purple-500">{simStats?.profitFactor || "..."}</p>
+              </div>
+            </div>
+
+            {/* Content Container */}
+            <div className="flex flex-col lg:flex-row items-center gap-12 w-full">
+
+              {/* Left: Text & CTA */}
+              <div className="flex-1 flex flex-col items-start text-left">
+                <h3 className="text-3xl font-bold mb-6 text-white">Transparent Performance Ledger</h3>
+                <p className="text-gray-400 mb-8 leading-relaxed text-lg">
+                  We believe in radical transparency. Every trade, every day, every percentage point is recorded on our immutable ledger.
+                  View our complete history from 2020 to present, including both winning and losing days.
+                </p>
+                <Link href="/track-record" className="btn btn-primary px-8 py-4 flex items-center gap-2 text-lg group">
+                  <Calendar size={20} />
+                  VIEW_FULL_LEDGER_2020-2025
+                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+
+              {/* Right: Performance Trailer */}
+              <div className="flex-1 w-full flex justify-center lg:justify-end">
+                <PerformanceTrailer />
+              </div>
+
             </div>
 
           </div>
@@ -392,28 +502,33 @@ export default function Home() {
       <section className="container mx-auto" style={{ padding: '100px 20px' }}>
         <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '60px' }}>The Blueprint</h2>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '40px', flexWrap: 'wrap' }}>
-          <div style={{ flex: '1', minWidth: '300px', textAlign: 'center' }}>
-            <div style={{ width: '60px', height: '60px', background: '#2b3139', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: '1.5rem', fontWeight: 'bold' }}>1</div>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Secure Access</h3>
-            <p style={{ color: '#848e9c' }}>Open a managed account and leverage our institutional liquidity pool.</p>
-          </div>
-          <div style={{ flex: '1', minWidth: '300px', textAlign: 'center' }}>
-            <div style={{ width: '60px', height: '60px', background: 'var(--color-primary)', color: '#000', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: '1.5rem', fontWeight: 'bold' }}>2</div>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Deploy Portfolio</h3>
-            <p style={{ color: '#848e9c' }}>We activate the "Swiss Army Knife" algos on your capital immediately.</p>
-          </div>
-          <div style={{ flex: '1', minWidth: '300px', textAlign: 'center' }}>
-            <div style={{ width: '60px', height: '60px', background: '#2b3139', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: '1.5rem', fontWeight: 'bold' }}>3</div>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Funnel Profits</h3>
-            <p style={{ color: '#848e9c' }}>Withdraw 7-15% monthly. No lock-ins. Scale your wealth.</p>
-          </div>
+          <Link href="/blueprint" className="flex-1 min-w-[300px] text-center group cursor-pointer">
+            <div className="w-[60px] h-[60px] bg-[#2b3139] rounded-full flex items-center justify-center mx-auto mb-5 text-2xl font-bold group-hover:bg-blue-500 group-hover:text-black transition-colors">1</div>
+            <h3 className="text-2xl mb-2 group-hover:text-blue-400 transition-colors">Secure Access</h3>
+            <p className="text-[#848e9c]">Open a managed account and leverage our institutional liquidity pool.</p>
+          </Link>
+          <Link href="/blueprint" className="flex-1 min-w-[300px] text-center group cursor-pointer">
+            <div className="w-[60px] h-[60px] bg-[var(--color-primary)] text-black rounded-full flex items-center justify-center mx-auto mb-5 text-2xl font-bold group-hover:scale-110 transition-transform">2</div>
+            <h3 className="text-2xl mb-2 group-hover:text-[var(--color-primary)] transition-colors">Deploy Portfolio</h3>
+            <p className="text-[#848e9c]">We activate the &quot;Swiss Army Knife&quot; algos on your capital immediately.</p>
+          </Link>
+          <Link href="/blueprint" className="flex-1 min-w-[300px] text-center group cursor-pointer">
+            <div className="w-[60px] h-[60px] bg-[#2b3139] rounded-full flex items-center justify-center mx-auto mb-5 text-2xl font-bold group-hover:bg-green-500 group-hover:text-black transition-colors">3</div>
+            <h3 className="text-2xl mb-2 group-hover:text-green-400 transition-colors">Funnel Profits</h3>
+            <p className="text-[#848e9c]">Withdraw 7-15% monthly. No lock-ins. Scale your wealth.</p>
+          </Link>
+        </div>
+        <div className="text-center mt-12">
+          <Link href="/blueprint" className="btn btn-outline px-8 py-3 text-sm">
+            VIEW_PROTOCOL_DETAILS
+          </Link>
         </div>
       </section>
 
       {/* Section F: Social Proof (Withdrawals) */}
       <section id="proof" style={{ background: '#181a20', padding: '100px 0', borderTop: '1px solid #2b3139' }}>
         <div className="container mx-auto" style={{ textAlign: 'center' }}>
-          <h2 className="section-title">Don't Trust Words. Trust Withdrawals.</h2>
+          <h2 className="section-title">Don&apos;t Trust Words. Trust Withdrawals.</h2>
           <p style={{ color: '#848e9c', marginBottom: '60px' }}>Real payouts to real investors. Updated daily.</p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
@@ -506,7 +621,7 @@ export default function Home() {
                 {[1, 2, 3, 4, 5].map(i => <Star key={i} size={20} fill="var(--color-primary)" color="var(--color-primary)" />)}
               </div>
               <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#ccc', marginBottom: '30px', fontStyle: 'italic' }}>
-                "I was skeptical about the 7% monthly claim. I started with the $100 Test Drive. After seeing the withdrawals hit my Binance account for 3 months straight, I moved my entire retirement portfolio over. The transparency is unmatched."
+                &quot;I was skeptical about the 7% monthly claim. I started with the $100 Test Drive. After seeing the withdrawals hit my Binance account for 3 months straight, I moved my entire retirement portfolio over. The transparency is unmatched.&quot;
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                 <div style={{ width: '50px', height: '50px', background: '#333', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.2rem' }}>JD</div>
@@ -523,7 +638,7 @@ export default function Home() {
                 {[1, 2, 3, 4, 5].map(i => <Star key={i} size={20} fill="var(--color-primary)" color="var(--color-primary)" />)}
               </div>
               <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#ccc', marginBottom: '30px', fontStyle: 'italic' }}>
-                "As a Family Office manager, risk management is my priority. YoPips' 'Swiss Army' approach with Gold and Bonds provides the safety net we need, while the Forex algos deliver the alpha. It's the perfect balance."
+                &quot;As a Family Office manager, risk management is my priority. YoPips&apos; &apos;Swiss Army&apos; approach with Gold and Bonds provides the safety net we need, while the Forex algos deliver the alpha. It&apos;s the perfect balance.&quot;
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                 <div style={{ width: '50px', height: '50px', background: '#333', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.2rem' }}>SK</div>
@@ -540,7 +655,7 @@ export default function Home() {
                 {[1, 2, 3, 4, 5].map(i => <Star key={i} size={20} fill="var(--color-primary)" color="var(--color-primary)" />)}
               </div>
               <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#ccc', marginBottom: '30px', fontStyle: 'italic' }}>
-                "The 1-1 video onboarding was a game changer. Speaking to a real human who understood my tax situation and goals made me feel comfortable. I'm not just an account number here; I'm a partner."
+                &quot;The 1-1 video onboarding was a game changer. Speaking to a real human who understood my tax situation and goals made me feel comfortable. I&apos;m not just an account number here; I&apos;m a partner.&quot;
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                 <div style={{ width: '50px', height: '50px', background: '#333', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.2rem' }}>MR</div>
@@ -573,6 +688,12 @@ export default function Home() {
 
       {/* ROI Calculator Pro */}
       <ROICalculatorPro />
+
+      {/* TradingView Live Chart */}
+      <TradingViewWidget />
+
+      {/* Backtesting Tool */}
+      <BacktestingTool />
 
       {/* Full Screen Wizard Overlay (Retained) */}
       <Wizard isOpen={isWizardOpen} onClose={closeWizard} />

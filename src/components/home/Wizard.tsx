@@ -6,7 +6,6 @@ import { TrendingUp, DollarSign, ShieldCheck, Calendar, PieChart, Lock, CheckCir
 export default function Wizard({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
     const [step, setStep] = useState(1);
     const [quizData, setQuizData] = useState({ goal: "", liquidity: "", amount: "" });
-    const [isAnalyzing, setIsAnalyzing] = useState(false);
 
     const handleQuizSelect = (key: string, value: string) => {
         setQuizData({ ...quizData, [key]: value });
@@ -16,20 +15,18 @@ export default function Wizard({ isOpen, onClose }: { isOpen: boolean; onClose: 
 
     const startAnalysis = () => {
         setStep(4);
-        setIsAnalyzing(true);
         setTimeout(() => {
-            setIsAnalyzing(false);
             setStep(5);
         }, 2000);
     };
 
     return (
-        <div className={`wizard-overlay ${isOpen ? 'open' : ''}`}>
+        <div className={`wizard - overlay ${isOpen ? 'open' : ''} `}>
             <div className="wizard-container">
                 <button className="wizard-close" onClick={onClose}><X size={24} /></button>
 
                 {/* Step 1: Goal */}
-                <div className={`wizard-step ${step === 1 ? 'active' : ''}`}>
+                <div className={`wizard - step ${step === 1 ? 'active' : ''} `}>
                     <h3 style={{ fontSize: '2rem', marginBottom: '30px', textAlign: 'center', color: '#fff' }}>Primary Investment Goal?</h3>
                     <button className="wizard-option" onClick={() => handleQuizSelect('goal', 'Aggressive Growth')}>
                         <TrendingUp size={24} style={{ display: 'inline', marginRight: '15px', verticalAlign: 'middle', color: 'var(--color-primary)' }} />
@@ -46,7 +43,7 @@ export default function Wizard({ isOpen, onClose }: { isOpen: boolean; onClose: 
                 </div>
 
                 {/* Step 2: Liquidity */}
-                <div className={`wizard-step ${step === 2 ? 'active' : ''}`}>
+                <div className={`wizard - step ${step === 2 ? 'active' : ''} `}>
                     <h3 style={{ fontSize: '2rem', marginBottom: '30px', textAlign: 'center', color: '#fff' }}>Preferred Liquidity?</h3>
                     <button className="wizard-option" onClick={() => handleQuizSelect('liquidity', 'Monthly')}>
                         <Calendar size={24} style={{ display: 'inline', marginRight: '15px', verticalAlign: 'middle', color: 'var(--color-primary)' }} />
@@ -59,7 +56,7 @@ export default function Wizard({ isOpen, onClose }: { isOpen: boolean; onClose: 
                 </div>
 
                 {/* Step 3: Capital */}
-                <div className={`wizard-step ${step === 3 ? 'active' : ''}`}>
+                <div className={`wizard - step ${step === 3 ? 'active' : ''} `}>
                     <h3 style={{ fontSize: '2rem', marginBottom: '30px', textAlign: 'center', color: '#fff' }}>Initial Capital Allocation?</h3>
                     <button className="wizard-option" onClick={() => handleQuizSelect('amount', '10k-50k')}>
                         $10,000 - $50,000
@@ -73,7 +70,7 @@ export default function Wizard({ isOpen, onClose }: { isOpen: boolean; onClose: 
                 </div>
 
                 {/* Step 4: Analysis Animation */}
-                <div className={`wizard-step ${step === 4 ? 'active' : ''}`} style={{ textAlign: 'center', padding: '60px 0' }}>
+                <div className={`wizard - step ${step === 4 ? 'active' : ''} `} style={{ textAlign: 'center', padding: '60px 0' }}>
                     <div style={{ marginBottom: '30px' }}>
                         <Lock size={64} className="text-primary" style={{ margin: '0 auto', animation: 'pulse 1s infinite' }} />
                     </div>
@@ -82,7 +79,7 @@ export default function Wizard({ isOpen, onClose }: { isOpen: boolean; onClose: 
                 </div>
 
                 {/* Step 5: Result & Contact */}
-                <div className={`wizard-step ${step === 5 ? 'active' : ''}`}>
+                <div className={`wizard - step ${step === 5 ? 'active' : ''} `}>
                     <div style={{ textAlign: 'center', marginBottom: '30px' }}>
                         <CheckCircle2 size={64} style={{ color: 'var(--color-primary)', margin: '0 auto 15px' }} />
                         <h3 style={{ fontSize: '2rem', marginBottom: '10px', color: '#fff' }}>Strategy Unlocked</h3>
@@ -122,7 +119,7 @@ export default function Wizard({ isOpen, onClose }: { isOpen: boolean; onClose: 
                 </div>
 
                 {/* Step 6: Confirmation */}
-                <div className={`wizard-step ${step === 6 ? 'active' : ''}`} style={{ textAlign: 'center', padding: '40px 0' }}>
+                <div className={`wizard - step ${step === 6 ? 'active' : ''} `} style={{ textAlign: 'center', padding: '40px 0' }}>
                     <Video size={64} className="text-primary" style={{ margin: '0 auto 30px' }} />
                     <h3 style={{ fontSize: '2.5rem', marginBottom: '20px', color: '#fff' }}>Request Received</h3>
                     <p style={{ color: '#848e9c', fontSize: '1.2rem', marginBottom: '30px', lineHeight: '1.6' }}>

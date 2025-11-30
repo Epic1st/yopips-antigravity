@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowLeft, Brain, Code2, Cpu, LineChart, Users, Globe, Zap } from "lucide-react";
+import { ArrowLeft, Brain, Cpu } from "lucide-react";
+import Link from "next/link";
 
 export default function About() {
     return (
@@ -8,16 +9,16 @@ export default function About() {
             <div className="container">
                 {/* Nav */}
                 <div style={{ marginBottom: '40px' }}>
-                    <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
+                    <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
                         <ArrowLeft size={20} /> Return to Home
-                    </a>
+                    </Link>
                 </div>
 
                 {/* Header */}
                 <div style={{ textAlign: 'center', marginBottom: '100px' }}>
                     <h1 className="section-title" style={{ fontSize: '4rem', marginBottom: '20px' }}>Math &gt; Emotion</h1>
                     <p style={{ fontSize: '1.5rem', color: 'var(--color-text-secondary)', maxWidth: '800px', margin: '0 auto' }}>
-                        We don't hire "traders". We hire mathematicians, data scientists, and engineers.
+                        We don&apos;t hire &quot;traders&quot;. We hire mathematicians, data scientists, and engineers.
                     </p>
                 </div>
 
@@ -82,7 +83,7 @@ export default function About() {
                             <h3 style={{ fontSize: '1.5rem', marginBottom: '5px' }}>J.R.</h3>
                             <div style={{ color: 'var(--color-accent)', fontWeight: 'bold', marginBottom: '15px' }}>Head of Algorithms</div>
                             <p style={{ color: '#ccc', fontSize: '0.9rem', lineHeight: '1.6' }}>
-                                Former Data Scientist at CERN. Expert in machine learning and pattern recognition. Architect of the "Swiss Army" protocol.
+                                Former Data Scientist at CERN. Expert in machine learning and pattern recognition. Architect of the &quot;Swiss Army&quot; protocol.
                             </p>
                         </div>
 

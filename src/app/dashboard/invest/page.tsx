@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Search, Filter, TrendingUp, Info, DollarSign, CheckCircle, AlertTriangle, BarChart2, Calculator } from "lucide-react";
+import { TrendingUp, CheckCircle, AlertTriangle, Calculator } from "lucide-react";
 import { Asset } from "@/lib/db";
 import VerifiedBadge from "@/components/VerifiedBadge";
 
@@ -50,7 +50,7 @@ export default function InvestPage() {
             } else {
                 setStatus("ERROR");
             }
-        } catch (err) {
+        } catch {
             setStatus("ERROR");
         }
     };
@@ -100,8 +100,8 @@ export default function InvestPage() {
                     <div
                         key={asset.id}
                         className={`card group transition-all duration-300 ${asset.verified
-                                ? 'border-[var(--color-primary)] shadow-[0_0_30px_rgba(255,215,0,0.2)] lg:col-span-2'
-                                : 'hover:border-[var(--color-primary)]'
+                            ? 'border-[var(--color-primary)] shadow-[0_0_30px_rgba(255,215,0,0.2)] lg:col-span-2'
+                            : 'hover:border-[var(--color-primary)]'
                             }`}
                     >
                         {/* Verification + Recommended Badges */}
@@ -165,8 +165,8 @@ export default function InvestPage() {
                         <button
                             onClick={() => setSelectedAsset(asset)}
                             className={`btn w-full transition-all ${asset.verified
-                                    ? 'btn-primary'
-                                    : 'btn-outline group-hover:bg-[var(--color-primary)] group-hover:text-black group-hover:border-[var(--color-primary)]'
+                                ? 'btn-primary'
+                                : 'btn-outline group-hover:bg-[var(--color-primary)] group-hover:text-black group-hover:border-[var(--color-primary)]'
                                 }`}
                         >
                             INITIATE_POSITION

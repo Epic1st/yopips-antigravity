@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import NoiseOverlay from "@/components/ui/NoiseOverlay";
 
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], display: 'swap' });
 
@@ -45,7 +47,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={jetbrainsMono.className}>{children}</body>
+      <body className={jetbrainsMono.className}>
+        <SmoothScroll />
+        <NoiseOverlay />
+        {children}
+      </body>
     </html>
   );
 }

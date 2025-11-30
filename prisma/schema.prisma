@@ -10,31 +10,76 @@ datasource db {
   url      = "file:./dev.db"
 }
 
+// SQLite doesn't support Enums, so we use Strings
+// Enums kept as comments for reference
+// enum Role { USER, ADMIN }
+// enum KycStatus { PENDING, VERIFIED, REJECTED }
+// enum TransactionType { DEPOSIT, WITHDRAWAL, YIELD_PAYOUT, INVESTMENT }
+// enum TransactionStatus { PENDING, COMPLETED, FAILED }
+
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  password  String
-  name      String?
-  role      String   @default("investor") // investor, admin
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password_hash String
+  name          String?
+  role          String    @default("USER") // USER, ADMIN
+  kyc_status    String    @default("PENDING") // PENDING, VERIFIED, REJECTED
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+
+  portfolio     Portfolio?
+  transactions  Transaction[]
+}
+
+model Portfolio {
+  id              String       @id @default(uuid())
+  user_id         String       @unique
+  user            User         @relation(fields: [user_id], references: [id])
+  balance_usdt    Decimal      @default(0)
+  total_deposited Decimal      @default(0)
+  total_withdrawn Decimal      @default(0)
+  auto_compound   Boolean      @default(true)
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @updatedAt
+
+  investments     Investment[]
 }
 
 model Pool {
-  id          Int      @id @default(autoincrement())
+  id          Int          @id @default(autoincrement())
   name        String
-  type        String   // Bonds, Equities, Gold, Mixed
-  balance     Float
-  members     Int
-  updatedAt   DateTime @updatedAt
+  description String
+  apy_daily   Decimal      @default(0.0)
+  min_deposit Decimal      @default(100.0)
+  tvl         Decimal      @default(0) // Total Value Locked
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @updatedAt
+
+  investments Investment[]
+}
+
+model Investment {
+  id           String    @id @default(uuid())
+  portfolio_id String
+  portfolio    Portfolio @relation(fields: [portfolio_id], references: [id])
+  pool_id      Int
+  pool         Pool      @relation(fields: [pool_id], references: [id])
+  amount       Decimal
+  start_date   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
 }
 
 model Transaction {
-  id        String   @id @default(uuid())
-  poolId    Int
-  amount    Float
-  userName  String
-  timestamp DateTime @default(now())
+  id          String            @id @default(uuid())
+  user_id     String
+  user        User              @relation(fields: [user_id], references: [id])
+  type        String            // DEPOSIT, WITHDRAWAL, YIELD_PAYOUT, INVESTMENT
+  amount      Decimal
+  currency    String            @default("USDT")
+  status      String            @default("PENDING") // PENDING, COMPLETED, FAILED
+  tx_hash     String?
+  description String?
+  created_at  DateTime          @default(now())
 }
 
 model Log {

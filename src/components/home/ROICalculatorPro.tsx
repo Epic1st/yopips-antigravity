@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator, TrendingUp, Zap } from "lucide-react";
+import { Calculator, Zap } from "lucide-react";
 
 export default function ROICalculatorPro() {
     const [amount, setAmount] = useState(10000);

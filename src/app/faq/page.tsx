@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { ArrowLeft, ChevronDown, ShieldCheck, Lock, FileCheck, Wallet, HelpCircle } from "lucide-react";
+import { ArrowLeft, ShieldCheck, Lock, FileCheck, Wallet, HelpCircle } from "lucide-react";
+import Link from "next/link";
 
 export const metadata: Metadata = {
     title: 'Institutional FAQ | YoPips Hedge Fund',
@@ -12,9 +13,9 @@ export default function FAQ() {
             <div className="container" style={{ maxWidth: '900px' }}>
                 {/* Nav */}
                 <div style={{ marginBottom: '40px' }}>
-                    <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
+                    <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
                         <ArrowLeft size={20} /> Return to Home
-                    </a>
+                    </Link>
                 </div>
 
                 {/* Power Visual Header */}
@@ -40,7 +41,7 @@ export default function FAQ() {
                             <div>
                                 <h3 style={{ fontSize: '1.5rem', marginBottom: '15px', color: '#fff' }}>Is my capital safe?</h3>
                                 <p style={{ lineHeight: '1.8', color: '#ccc' }}>
-                                    Absolutely. We utilize <strong>Segregated Client Accounts</strong> with Tier-1 banks (Barclays, HSBC). Your funds are never commingled with firm operational capital. Furthermore, our "Swiss Army Knife" strategy includes a 20% allocation to US Treasury Bills, providing a risk-free floor for your portfolio.
+                                    Absolutely. We utilize <strong>Segregated Client Accounts</strong> with Tier-1 banks (Barclays, HSBC). Your funds are never commingled with firm operational capital. Furthermore, our &quot;Swiss Army Knife&quot; strategy includes a 20% allocation to US Treasury Bills, providing a risk-free floor for your portfolio.
                                 </p>
                             </div>
                         </div>
@@ -66,7 +67,7 @@ export default function FAQ() {
                             <div>
                                 <h3 style={{ fontSize: '1.5rem', marginBottom: '15px', color: '#fff' }}>Are there management fees?</h3>
                                 <p style={{ lineHeight: '1.8', color: '#ccc' }}>
-                                    We operate on a <strong>Performance Fee Only</strong> model. We charge a flat 20% fee on <em>profits only</em>. If you don't make money, we don't make money. There are no setup fees, no monthly subscriptions, and no hidden costs.
+                                    We operate on a <strong>Performance Fee Only</strong> model. We charge a flat 20% fee on <em>profits only</em>. If you don&apos;t make money, we don&apos;t make money. There are no setup fees, no monthly subscriptions, and no hidden costs.
                                 </p>
                             </div>
                         </div>

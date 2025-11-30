@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowDownRight, ArrowUpRight, RefreshCw, Filter, Download, Search, Calendar, Terminal } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, RefreshCw, Download, Search, Calendar, Terminal } from "lucide-react";
 
 type Transaction = {
     id: string;

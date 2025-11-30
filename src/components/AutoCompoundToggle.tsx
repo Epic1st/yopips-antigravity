@@ -1,20 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import { TrendingUp, Info } from "lucide-react";
 
 interface AutoCompoundToggleProps {
-    initialValue?: boolean;
-    onToggle?: (enabled: boolean) => void;
+    enabled: boolean;
+    onToggle: (enabled: boolean) => void;
 }
 
-export default function AutoCompoundToggle({ initialValue = false, onToggle }: AutoCompoundToggleProps) {
-    const [enabled, setEnabled] = useState(initialValue);
-    const [showInfo, setShowInfo] = useState(false);
+export default function AutoCompoundToggle({ enabled, onToggle }: AutoCompoundToggleProps) {
+    // const [enabled, setEnabled] = useState(true); // This state is now managed by the parent component
 
     const handleToggle = () => {
         const newValue = !enabled;
-        setEnabled(newValue);
+        // setEnabled(newValue); // Removed local state update
         if (onToggle) {
             onToggle(newValue);
         }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Wallet, CreditCard, ArrowUpRight, ArrowDownRight, AlertTriangle, Clock, Save, CheckCircle } from "lucide-react";
+import { Wallet, CreditCard, ArrowUpRight, ArrowDownRight, AlertTriangle, Clock, CheckCircle } from "lucide-react";
 
 export default function WalletPage() {
     const [activeTab, setActiveTab] = useState("withdraw");

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { ArrowLeft, Mail, MapPin, Phone, Globe, MessageSquare } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, MessageSquare } from "lucide-react";
+import Link from "next/link";
 
 export const metadata: Metadata = {
     title: 'Contact Institutional Sales | YoPips Hedge Fund',
@@ -12,9 +13,9 @@ export default function Contact() {
             <div className="container">
                 {/* Nav */}
                 <div style={{ marginBottom: '40px' }}>
-                    <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
+                    <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
                         <ArrowLeft size={20} /> Return to Home
-                    </a>
+                    </Link>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '60px', alignItems: 'center' }}>

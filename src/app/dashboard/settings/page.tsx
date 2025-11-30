@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
-import { User, Lock, Bell, Globe, Shield, Save, ChevronRight, Terminal, CheckCircle, AlertTriangle } from "lucide-react";
+import { useState } from "react";
+import { User, Lock, Bell, Globe, Shield, Save, Terminal, CheckCircle, AlertTriangle } from "lucide-react";
 
 export default function SettingsPage() {
     const [activeTab, setActiveTab] = useState("profile");

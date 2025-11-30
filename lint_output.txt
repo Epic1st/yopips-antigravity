@@ -1,0 +1,255 @@
+
+> yopips-fund@0.1.0 lint
+> eslint
+
+
+/Users/epic1st/Downloads/yopips-fund/src/app/about/page.tsx
+   3:28   warning  'Code2' is defined but never used                                                                                                                      @typescript-eslint/no-unused-vars
+   3:40   warning  'LineChart' is defined but never used                                                                                                                  @typescript-eslint/no-unused-vars
+   3:51   warning  'Users' is defined but never used                                                                                                                      @typescript-eslint/no-unused-vars
+   3:58   warning  'Globe' is defined but never used                                                                                                                      @typescript-eslint/no-unused-vars
+   3:65   warning  'Zap' is defined but never used                                                                                                                        @typescript-eslint/no-unused-vars
+  11:21   error    Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+  20:31   error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                        react/no-unescaped-entities
+  20:39   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  20:47   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  85:133  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  85:144  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/layout.tsx
+  2:45  warning  'Settings' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/page.tsx
+  87:40  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  87:53  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/pools/page.tsx
+   4:10  warning  'Save' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   7:40  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  11:9   error    Error: Cannot access variable before it is declared
+
+`fetchPools` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/pools/page.tsx:11:9
+   9 |
+  10 |     useEffect(() => {
+> 11 |         fetchPools();
+     |         ^^^^^^^^^^ `fetchPools` accessed before it is declared
+  12 |     }, []);
+  13 |
+  14 |     const fetchPools = async () => {
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/pools/page.tsx:14:5
+  12 |     }, []);
+  13 |
+> 14 |     const fetchPools = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 15 |         const res = await fetch("/api/admin/pools");
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 16 |         if (res.ok) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 17 |             const data = await res.json();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 18 |             setPools(data);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 19 |         }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 20 |         setLoading(false);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     };
+     | ^^^^^^^ `fetchPools` is declared here
+  22 |
+  23 |     const updatePool = async (id: number, updates: any) => {
+  24 |         await fetch("/api/admin/pools", {  react-hooks/immutability
+  23:52  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/transactions/page.tsx
+   7:54  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  11:9   error  Error: Cannot access variable before it is declared
+
+`fetchTransactions` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/transactions/page.tsx:11:9
+   9 |
+  10 |     useEffect(() => {
+> 11 |         fetchTransactions();
+     |         ^^^^^^^^^^^^^^^^^ `fetchTransactions` accessed before it is declared
+  12 |     }, []);
+  13 |
+  14 |     const fetchTransactions = async () => {
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/transactions/page.tsx:14:5
+  12 |     }, []);
+  13 |
+> 14 |     const fetchTransactions = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 15 |         const res = await fetch("/api/admin/transactions");
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 16 |         if (res.ok) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 17 |             const data = await res.json();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 18 |             setTransactions(data);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 19 |         }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 20 |         setLoading(false);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     };
+     | ^^^^^^^ `fetchTransactions` is declared here
+  22 |
+  23 |     const updateStatus = async (id: string, status: string) => {
+  24 |         if (!confirm(`Are you sure you want to mark this as ${status}?`)) return;  react-hooks/immutability
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/users/page.tsx
+   4:34  warning  'XCircle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+   7:40  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  11:9   error    Error: Cannot access variable before it is declared
+
+`fetchUsers` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/users/page.tsx:11:9
+   9 |
+  10 |     useEffect(() => {
+> 11 |         fetchUsers();
+     |         ^^^^^^^^^^ `fetchUsers` accessed before it is declared
+  12 |     }, []);
+  13 |
+  14 |     const fetchUsers = async () => {
+
+/Users/epic1st/Downloads/yopips-fund/src/app/admin/users/page.tsx:14:5
+  12 |     }, []);
+  13 |
+> 14 |     const fetchUsers = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 15 |         const res = await fetch("/api/admin/users");
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 16 |         if (res.ok) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 17 |             const data = await res.json();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 18 |             setUsers(data);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 19 |         }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 20 |         setLoading(false);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     };
+     | ^^^^^^^ `fetchUsers` is declared here
+  22 |
+  23 |     const updateUser = async (id: string, updates: any) => {
+  24 |         await fetch("/api/admin/users", {  react-hooks/immutability
+  23:52  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+
+/Users/epic1st/Downloads/yopips-fund/src/app/api/admin/pools/route.ts
+  22:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  44:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/api/admin/transactions/route.ts
+  25:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  68:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/api/admin/users/route.ts
+  25:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  54:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/api/invest/route.ts
+  19:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/epic1st/Downloads/yopips-fund/src/app/contact/page.tsx
+   2:35  warning  'Phone' is defined but never used                                                                                                                      @typescript-eslint/no-unused-vars
+   2:42  warning  'Globe' is defined but never used                                                                                                                      @typescript-eslint/no-unused-vars
+  15:21  error    Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/invest/page.tsx
+   5:10  warning  'Search' is defined but never used      @typescript-eslint/no-unused-vars
+   5:18  warning  'Filter' is defined but never used      @typescript-eslint/no-unused-vars
+   5:38  warning  'Info' is defined but never used        @typescript-eslint/no-unused-vars
+   5:44  warning  'DollarSign' is defined but never used  @typescript-eslint/no-unused-vars
+   5:84  warning  'BarChart2' is defined but never used   @typescript-eslint/no-unused-vars
+  53:18  warning  'err' is defined but never used         @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/layout.tsx
+  16:5    warning  'ChevronRight' is defined but never used                                @typescript-eslint/no-unused-vars
+  82:174  error    Comments inside children section of tag should be placed inside braces  react/jsx-no-comment-textnodes
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/page.tsx
+   5:10  warning  'LogOut' is defined but never used                                                                          @typescript-eslint/no-unused-vars
+   6:8   warning  'Link' is defined but never used                                                                            @typescript-eslint/no-unused-vars
+  18:25  error    Optional chain expressions can return undefined by design - using a non-null assertion is unsafe and wrong  @typescript-eslint/no-non-null-asserted-optional-chain
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/portfolio/page.tsx
+  4:10  warning  'PieChart' is defined but never used        @typescript-eslint/no-unused-vars
+  4:20  warning  'TrendingUp' is defined but never used      @typescript-eslint/no-unused-vars
+  4:32  warning  'ArrowUpRight' is defined but never used    @typescript-eslint/no-unused-vars
+  4:46  warning  'ArrowDownRight' is defined but never used  @typescript-eslint/no-unused-vars
+  4:62  warning  'DollarSign' is defined but never used      @typescript-eslint/no-unused-vars
+  4:74  warning  'Activity' is defined but never used        @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/settings/page.tsx
+  4:20  warning  'useEffect' is defined but never used     @typescript-eslint/no-unused-vars
+  5:49  warning  'ChevronRight' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/support/page.tsx
+   5:38  warning  'CheckCircle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  25:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/support/page.tsx:25:9
+  23 |     useEffect(() => {
+  24 |         // Mock initial data or fetch if endpoint exists
+> 25 |         setTickets([
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  26 |             { id: "tkt_1", subject: "Welcome to Premium Support", message: "Our team is here 24/5 to assist you.", status: "RESOLVED", createdAt: new Date().toISOString() }
+  27 |         ]);
+  28 |     }, []);  react-hooks/set-state-in-effect
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/transactions/page.tsx
+  4:51  warning  'Filter' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/dashboard/wallet/page.tsx
+  4:82  warning  'Save' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/epic1st/Downloads/yopips-fund/src/app/faq/page.tsx
+   2:21   warning  'ChevronDown' is defined but never used                                                                                                                @typescript-eslint/no-unused-vars
+  15:21   error    Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+  43:220  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  43:237  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  69:159  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                        react/no-unescaped-entities
+  69:180  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                        react/no-unescaped-entities
+
+/Users/epic1st/Downloads/yopips-fund/src/app/legal/privacy/page.tsx
+   3:10  warning  'ShieldCheck' is defined but never used                                                                                                                @typescript-eslint/no-unused-vars
+  10:21  error    Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+  21:44  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  21:47  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  21:50  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  21:54  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  21:57  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  21:60  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+
+/Users/epic1st/Downloads/yopips-fund/src/app/legal/terms/page.tsx
+   3:10   warning  'ShieldCheck' is defined but never used                                                                                                                @typescript-eslint/no-unused-vars
+  10:21   error    Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+  31:151  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:155  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:181  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:185  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:187  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:190  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:195  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:199  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:404  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  31:409  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  36:241  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  36:249  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  36:320  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+  36:326  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                        react/no-unescaped-entities
+
+✖ 87 problems (48 errors, 39 warnings)
+

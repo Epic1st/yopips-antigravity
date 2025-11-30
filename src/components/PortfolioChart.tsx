@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { TrendingUp, PieChart as PieChartIcon } from "lucide-react";
+import { PieChart as PieChartIcon } from "lucide-react";
 
 interface PortfolioChartProps {
     investments: Array<{
@@ -22,19 +22,20 @@ export default function PortfolioChart({ investments }: PortfolioChartProps) {
     const total = investments.reduce((sum, inv) => sum + inv.amount, 0);
 
     // Calculate percentages and cumulative angles
-    let currentAngle = 0;
-    const segments = investments.map(inv => {
+    const segments = investments.reduce((acc, inv) => {
         const percentage = (inv.amount / total) * 100;
         const angle = (percentage / 100) * 360;
-        const segment = {
+        const startAngle = acc.length > 0 ? acc[acc.length - 1].endAngle : 0;
+
+        acc.push({
             ...inv,
             percentage,
-            startAngle: currentAngle,
-            endAngle: currentAngle + angle
-        };
-        currentAngle += angle;
-        return segment;
-    });
+            startAngle,
+            endAngle: startAngle + angle
+        });
+
+        return acc;
+    }, [] as Array<typeof investments[0] & { percentage: number; startAngle: number; endAngle: number }>);
 
     // Create simple animated bars instead of complex pie chart
     return (

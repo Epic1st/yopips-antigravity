@@ -1,15 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { PieChart, TrendingUp, ArrowUpRight, ArrowDownRight, DollarSign, Activity, Layers } from "lucide-react";
+import { Layers } from "lucide-react";
 import { Asset, Investment } from "@/lib/db";
 import AutoCompoundToggle from "@/components/AutoCompoundToggle";
 import PortfolioChart from "@/components/PortfolioChart";
+import AchievementBadges from "@/components/AchievementBadges";
+import Leaderboard from "@/components/Leaderboard";
 
 export default function PortfolioPage() {
     const [investments, setInvestments] = useState<Investment[]>([]);
     const [assets, setAssets] = useState<Asset[]>([]);
     const [loading, setLoading] = useState(true);
+    const [autoCompoundEnabled, setAutoCompoundEnabled] = useState(false);
 
     useEffect(() => {
         Promise.all([
@@ -63,9 +66,10 @@ export default function PortfolioPage() {
 
             {/* Auto-Compounding Section */}
             <AutoCompoundToggle
-                initialValue={false}
+                enabled={autoCompoundEnabled}
                 onToggle={(enabled) => {
                     console.log('Auto-compound toggled:', enabled);
+                    setAutoCompoundEnabled(enabled);
                     // TODO: Save to backend/user settings
                 }}
             />
@@ -152,6 +156,14 @@ export default function PortfolioPage() {
                             </div>
                         );
                     })}
+                </div>
+            )}
+
+            {/* Gamification Section - show for users with investments */}
+            {investments.length > 0 && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '20px', marginTop: '30px' }}>
+                    <AchievementBadges />
+                    <Leaderboard />
                 </div>
             )}
         </div>

@@ -13,7 +13,6 @@ import {
     X,
     Bell,
     User,
-    ChevronRight,
     Terminal,
     Wallet,
     Shield,
@@ -80,7 +79,7 @@ export default function DashboardLayout({
                     {/* Nav Items */}
                     <nav className="flex-1 py-8 px-4 space-y-2">
                         <div className="px-4 mb-4 text-[10px] font-bold text-[var(--color-text-muted)] uppercase tracking-widest border-b border-[var(--border-color)] pb-2">
-                            // NAVIGATION_MODULE
+                            {/* NAVIGATION_MODULE */}
                         </div>
                         {navItems.map((item) => {
                             const isActive = pathname === item.href;
@@ -173,7 +172,7 @@ export default function DashboardLayout({
                                         <div key={notif.id} className="p-3 border-b border-[var(--border-color)]/50 hover:bg-[var(--color-primary)]/5 transition-colors cursor-pointer">
                                             <div className="flex justify-between items-start mb-1">
                                                 <span className={`text-[10px] font-bold uppercase tracking-wider ${notif.type === 'alert' ? 'text-[var(--color-danger)]' :
-                                                        notif.type === 'success' ? 'text-[var(--color-success)]' : 'text-[var(--color-primary)]'
+                                                    notif.type === 'success' ? 'text-[var(--color-success)]' : 'text-[var(--color-primary)]'
                                                     }`}>
                                                     [{notif.type}]
                                                 </span>

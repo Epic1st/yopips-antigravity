@@ -1,15 +1,16 @@
 "use client";
 
-import { ShieldCheck, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
 export default function PrivacyPolicy() {
     return (
         <main className="min-h-screen pt-[40px] pb-[100px]">
             <div className="container" style={{ maxWidth: '800px' }}>
                 <div style={{ marginBottom: '40px' }}>
-                    <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
+                    <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
                         <ArrowLeft size={20} /> Return to Home
-                    </a>
+                    </Link>
                 </div>
 
                 <h1 className="section-title" style={{ fontSize: '3rem', marginBottom: '20px' }}>Privacy Policy</h1>
@@ -18,7 +19,7 @@ export default function PrivacyPolicy() {
                 <div className="card" style={{ lineHeight: '1.8', color: '#ccc' }}>
                     <h2 style={{ color: '#fff', marginBottom: '20px' }}>1. Introduction</h2>
                     <p style={{ marginBottom: '20px' }}>
-                        YoPips Hedge Fund ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclosure, and safeguard your information when you visit our website or use our institutional investment services.
+                        YoPips Hedge Fund (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclosure, and safeguard your information when you visit our website or use our institutional investment services.
                     </p>
 
                     <h2 style={{ color: '#fff', marginBottom: '20px', marginTop: '40px' }}>2. Data Collection</h2>
